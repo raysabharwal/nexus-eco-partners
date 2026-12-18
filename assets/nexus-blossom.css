@@ -1,0 +1,32 @@
+/* Intersect mark: lift, pointed blossom, circular landing. */
+.blossom-brand{--blossom-size:68px;gap:14px;flex-shrink:0}
+.blossom-symbol{display:block;position:relative;width:calc(var(--blossom-size)*.625);height:var(--blossom-size);flex:0 0 calc(var(--blossom-size)*.625)}
+.blossom-symbol canvas{display:block;position:absolute;left:calc(var(--blossom-size)*-.1875);width:var(--blossom-size);height:var(--blossom-size);pointer-events:none}
+.blossom-symbol canvas[hidden],.blossom-brand .blossom-fallback[hidden]{display:none}
+.blossom-brand .blossom-fallback{position:absolute;left:0;top:30.4167%;width:100%;height:auto;filter:none;transform:none;transition:none}
+.blossom-divider{width:1px;height:42px;flex:0 0 1px;background:linear-gradient(transparent,rgba(183,215,255,.55) 15%,rgba(183,215,255,.55) 85%,transparent)}
+.blossom-brand .brand-text{gap:5px;font-family:"DM Sans",Arial,sans-serif}
+.blossom-brand .brand-text b{font-size:32px;font-weight:800;line-height:.95;letter-spacing:.015em;color:#f3f7ff}
+.blossom-brand .brand-text small{font-size:10px;font-weight:500;line-height:1;letter-spacing:.42em;color:#7fb4cf;white-space:nowrap}
+.blossom-brand:hover img{transform:none}
+footer .blossom-brand{--blossom-size:80px;gap:16px}
+footer .blossom-divider{height:48px}
+footer .blossom-brand .brand-text b{font-size:36px}
+footer .blossom-brand .brand-text small{font-size:11px}
+.site-nav.scrolled .blossom-brand{--blossom-size:60px}
+@media(max-width:720px){
+ .blossom-brand,.site-nav.scrolled .blossom-brand{--blossom-size:56px;gap:12px}
+ .blossom-divider{height:36px}
+ .blossom-brand .brand-text b{font-size:28px}
+ .blossom-brand .brand-text small{font-size:9px;letter-spacing:.39em}
+ footer .blossom-brand{--blossom-size:72px;gap:14px}
+ footer .blossom-brand .brand-text b{font-size:32px}
+ footer .blossom-brand .brand-text small{font-size:10px}
+}
+
+/* A single light sweep follows the flower landing; lettering stays still. */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+ .blossom-brand .brand-text b,.blossom-brand .brand-text small{background-size:300% 100%;background-position:100% 0;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+ .blossom-brand .brand-text b{background-image:linear-gradient(110deg,#f3f7ff 0%,#f3f7ff 36%,#b7d7ff 44%,#70c2ec 50%,#b7d7ff 56%,#f3f7ff 64%,#f3f7ff 100%)}
+ .blossom-brand .brand-text small{background-image:linear-gradient(110deg,#7fb4cf 0%,#7fb4cf 36%,#b7d7ff 44%,#d8f2ff 50%,#b7d7ff 56%,#7fb4cf 64%,#7fb4cf 100%)}
+}
