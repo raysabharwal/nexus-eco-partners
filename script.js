@@ -20,38 +20,33 @@ choices.forEach((choice, index) => {
 // mobile menu
 d.querySelectorAll('.mobile-menu a').forEach(function(l){l.addEventListener('click',function(){d.querySelector('.mobile-menu').open=false})});
 d.addEventListener('keydown',function(e){if(e.key==='Escape')d.querySelector('.mobile-menu').open=false});
-// Prepare a draft locally. The visitor sends it from their mail app.
 const inquiry = d.getElementById('inquiry-form');
-if (inquiry) {
+inquiry.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = inquiry.querySelector('button[type="submit"]');
+  if (button.disabled) return;
   const feedback = d.getElementById('form-feedback');
-  inquiry.addEventListener('input', () => { feedback.hidden = true; });
-  inquiry.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(inquiry);
-    const field = key => data.get(key).trim();
-    const recipient = 'colin@nexusecopartners.com';
-    const subject = 'Nexus inquiry from ' + field('company');
-    const body = [
-      'Hi Colin,',
-      'I’m ' + field('name') + ' from ' + field('company') + '.',
-      field('interest'),
-      field('message'),
-      'Could we set up a time to talk?',
-      'Thanks,\n' + field('name') + '\n' + field('email')
-    ].filter(Boolean).join('\n\n').replace(/\n/g, '\r\n');
-    const url = 'mailto:' + recipient + '?subject=' + encodeURIComponent(subject) +
-      '&body=' + encodeURIComponent(body);
-    const longDraft = url.length > 2000;
-    feedback.querySelector('textarea').value = 'To: ' + recipient + '\nSubject: ' + subject + '\n\n' + body;
-    feedback.querySelector('details').open = longDraft;
-    d.getElementById('draft-status').textContent = longDraft
-      ? 'Your draft is ready. Copy it into your email app to send it to Colin.'
-      : 'Review and send the draft in your email app. If it didn’t open, copy the draft below.';
-    feedback.hidden = false;
-    feedback.focus();
-    if (!longDraft) window.location.href = url;
-  });
-}
+  const cardHeight = inquiry.offsetHeight;
+  button.disabled = true;
+  feedback.hidden = false;
+  feedback.textContent = 'Sending your inquiry…';
+  try {
+    const response = await fetch(inquiry.action, {
+      method: 'POST', body: new URLSearchParams(new FormData(inquiry))
+    });
+    if (response.status !== 204) throw new Error('Unconfirmed');
+    inquiry.reset();
+    inquiry.style.minHeight = cardHeight + 'px';
+    inquiry.classList.add('submitted');
+    inquiry.replaceChildren(d.getElementById('inquiry-success').content.cloneNode(true));
+    inquiry.firstElementChild.focus();
+  } catch {
+    feedback.textContent = 'We couldn’t confirm receipt. Your answers are still here. You can reach us at contact@nexusecopartners.com.';
+  } finally {
+    button.disabled = false;
+  }
+});
+
 // nav glass on scroll
 var nav=d.querySelector('.site-nav');
 function onScroll(){nav.classList.toggle('scrolled',window.scrollY>24)}

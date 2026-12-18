@@ -123,14 +123,20 @@
   </div>
 </section>
 </div>
-<section class="section contact" id="contact" aria-labelledby="contact-title"><canvas class="bg-fx" data-waves="off" aria-hidden="true"></canvas><div class="wrap contact-layout"><div class="reveal"><p class="eyebrow">Let’s connect</p><h2 id="contact-title">Which doors<br>do you need<br>to open?</h2><p class="section-lead">Tell Colin where you are today, who you want to reach, and what growth looks like for your company.</p><div class="contact-details"><a href="mailto:contact@nexusecopartners.com">contact@nexusecopartners.com</a><a href="https://www.linkedin.com/in/colinrconnors">LinkedIn</a></div><p class="contact-caption">Colin Connors · Managing Director</p></div><form class="contact-form reveal" id="inquiry-form" method="post"><div class="form-grid"><div class="field"><label for="name">Your name *</label><input id="name" name="name" autocomplete="name" placeholder="Full name" required maxlength="120"></div><div class="field"><label for="email">Work email *</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"></div><div class="field full"><label for="company">Company *</label><input id="company" name="company" autocomplete="organization" placeholder="Company name" required maxlength="160"></div><div class="field full"><label for="interest">Tell me about your company</label>
-<textarea id="interest" name="interest" maxlength="3000" placeholder="We build compliance software for banks."></textarea></div>
+<section class="section contact" id="contact" aria-labelledby="contact-title"><canvas class="bg-fx" data-waves="off" aria-hidden="true"></canvas><div class="wrap contact-layout"><div class="reveal"><p class="eyebrow">Let’s connect</p><h2 id="contact-title">Which doors<br>do you need<br>to open?</h2><p class="section-lead">Tell Colin where you are today, who you want to reach, and what growth looks like for your company.</p><div class="contact-details"><a href="mailto:contact@nexusecopartners.com">contact@nexusecopartners.com</a><a href="https://www.linkedin.com/in/colinrconnors">LinkedIn</a></div><p class="contact-caption">Colin Connors · Managing Director</p></div><form class="contact-form reveal" id="inquiry-form" method="post" action="/api/inquiry"><div class="form-grid"><div class="field"><label for="name">Your name *</label><input id="name" name="entry.1930419983" autocomplete="name" placeholder="Full name" required maxlength="120"></div><div class="field"><label for="email">Work email *</label><input id="email" name="entry.1156696802" type="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"></div><div class="field full"><label for="company">Company *</label><input id="company" name="entry.78818783" autocomplete="organization" placeholder="Company name" required maxlength="160"></div><div class="field full"><label for="interest">Tell me about your company</label>
+<textarea id="interest" name="entry.1532861867" maxlength="3000" placeholder="We build compliance software for banks."></textarea></div>
 <div class="field full"><label for="message">What would you like to achieve?</label>
-<textarea id="message" name="message" maxlength="3000" placeholder="We’d like to find a partner who can introduce us to banks in the UK."></textarea></div></div><button class="primary" type="submit">Start a Conversation</button><div class="form-feedback" id="form-feedback" tabindex="-1" hidden>
-<p role="status" id="draft-status"></p>
-<details><summary>Copy the draft for webmail</summary>
-<textarea readonly aria-label="Email draft"></textarea></details>
-</div></form></div></section>
+<textarea id="message" name="entry.387712007" maxlength="3000" placeholder="We’d like to find a partner who can introduce us to banks in the UK."></textarea></div></div><button class="primary" type="submit">Start a Conversation</button><p class="form-feedback" id="form-feedback" role="status" hidden></p></form>
+<template id="inquiry-success">
+  <div class="inquiry-success" tabindex="-1" role="group" aria-labelledby="receipt-title" aria-describedby="receipt-copy">
+    <svg aria-hidden="true" viewBox="0 0 64 64" width="64" height="64">
+      <circle cx="32" cy="32" r="32" fill="#c8e5fa"/>
+      <path d="M20 32l8 8 16-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h3 id="receipt-title">Thank you for reaching out.</h3>
+    <p id="receipt-copy">Your message has been received. Colin will be in touch soon.</p>
+  </div>
+</template></div></section>
 </main>
 <footer id="footer">
   <div class="wrap">

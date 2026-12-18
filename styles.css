@@ -340,3 +340,13 @@ footer .brand-text small{font-size:10px}
 .cases .listing {color:var(--ice);white-space:nowrap}
 @media(max-width:800px){.cases article{grid-template-columns:1fr;padding-block:34px;gap:23px}}
 .founder-intro-copy.reveal, .contact-form.reveal { --d:.15s; }
+
+.contact-form.submitted { display:grid; place-items:center; text-align:center }
+.inquiry-success { outline:none; color:var(--darkink); text-wrap:balance }
+.inquiry-success svg { display:block; margin:0 auto 24px }
+.inquiry-success h3 { font-size:clamp(28px,2.7vw,40px); font-weight:400; letter-spacing:-.04em; line-height:1.13; margin:0 }
+.inquiry-success p { max-width:36ch; margin:16px auto 0; color:var(--muted); line-height:1.65 }
+@media (prefers-reduced-motion:no-preference) {
+  .inquiry-success { animation:receipt-in .4s ease-out }
+}
+@keyframes receipt-in { from { opacity:0 } to { opacity:1 } }
